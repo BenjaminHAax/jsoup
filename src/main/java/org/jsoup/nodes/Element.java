@@ -240,6 +240,18 @@ public class Element extends Node implements Iterable<Element> {
         return this;
     }
 
+    public int headingLevel() {
+        switch (normalName()) {
+            case "h1": return 1;
+            case "h2": return 2;
+            case "h3": return 3;
+            case "h4": return 4;
+            case "h5": return 5;
+            case "h6": return 6;
+            default: return 0;
+        }
+    }
+
     /**
      * Test if this element is a block-level element. (E.g. {@code <div> == true} or an inline element
      * {@code <span> == false}).
@@ -1018,6 +1030,8 @@ public class Element extends Node implements Iterable<Element> {
      * @see #after(String)
      */
     @Override
+
+
     public Element before(String html) {
         return (Element) super.before(html);
     }
@@ -2209,3 +2223,5 @@ public class Element extends Node implements Iterable<Element> {
         return childNodes.validChildren;
     }
 }
+
+
