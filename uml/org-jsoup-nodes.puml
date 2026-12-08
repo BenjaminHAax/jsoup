@@ -1,0 +1,89 @@
+@startuml
+title Klassdiagram: org.jsoup.nodes
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+hide empty members
+
+package "org.jsoup.nodes" {
+    abstract class Node
+    abstract class LeafNode
+    class Element
+    class Document
+    class FormElement
+    class TextNode
+    class CDataNode
+    class Comment
+    class DataNode
+    class DocumentType
+    class ProcessingInstruction
+    class XmlDeclaration
+
+    class Attributes
+    class Attribute
+    class Entities <<utility>>
+    class EntitiesData <<package-private>>
+    class NodeInternals <<internal utility>>
+    class NodeUtils <<internal utility>>
+    class NodeIterator<T>
+    class Printer <<package-private>>
+    class "Printer.Pretty" as Pretty <<package-private>>
+    class Range
+    class "Document.OutputSettings" as OutputSettings
+    enum "Document.OutputSettings.Syntax" as OutputSyntax
+    enum "Entities.EscapeMode" as EscapeMode
+    class "Range.Position" as Position
+    class "Range.AttributeRange" as AttributeRange
+    class "Range.Spans" as Spans <<package-private>>
+}
+
+Node <|-- Element
+Node <|-- LeafNode
+Element <|-- Document
+Element <|-- FormElement
+LeafNode <|-- TextNode
+TextNode <|-- CDataNode
+LeafNode <|-- Comment
+LeafNode <|-- DataNode
+LeafNode <|-- DocumentType
+LeafNode <|-- ProcessingInstruction
+LeafNode <|-- XmlDeclaration
+Printer <|-- Pretty
+
+Element "0..1" *-- "0..*" Node : parentNode / childNodes
+Element "1" *-- "0..1" Attributes : attributes (lazy)
+LeafNode "1" *-- "0..1" Attributes : lazy attribute storage
+Attributes "0..1" -- "0..*" Attribute : parent / attribute views
+
+Document "1" *-- "1" OutputSettings : outputSettings
+OutputSettings --> OutputSyntax : syntax
+OutputSettings --> EscapeMode : escapeMode
+Entities ..> EntitiesData : reads packed entity data
+
+Node ..> Spans : tracks source ranges
+Attributes ..> Spans : tracks attribute ranges
+Spans ..> AttributeRange
+Range ..> Position : returns start / end
+Range ..> AttributeRange
+
+NodeIterator --> Node : traverses
+NodeUtils ..> NodeIterator
+NodeUtils ..> Node
+NodeInternals ..> Node
+NodeInternals ..> Element
+NodeInternals ..> Attributes
+NodeInternals ..> Spans
+Printer ..> Node
+Printer ..> Element
+Printer ..> LeafNode
+Printer ..> Entities
+
+legend bottom
+  <|--  arv
+  *--  ägande / komposition
+  --   association
+  ..>  beroende
+  Externa typer och gränssnitt utanför org.jsoup.nodes visas inte.
+endlegend
+@enduml
