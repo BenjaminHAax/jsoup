@@ -84,6 +84,28 @@ public class Document extends Element {
     }
 
     /**
+     * Returns an outline of this document's headings.
+     * @return headings in document order, with indentation by heading level
+     */
+    public String outline() {
+        StringBuilder outline = new StringBuilder();
+        boolean firstHeading = true;
+        for (Element element : getAllElements()) {
+            int level = element.headingLevel();
+            if (level == 0)
+                continue;
+
+            if (!firstHeading)
+                outline.append('\n');
+            firstHeading = false;
+            for (int i = 1; i < level; i++)
+                outline.append("  ");
+            outline.append(element.text());
+        }
+        return outline.toString();
+    }
+
+    /**
      Returns the Connection (Request/Response) object that was used to fetch this document, if any; otherwise, a new
      default Connection object. This can be used to continue a session, preserving settings and cookies, etc.
      @return the Connection (session) associated with this Document, or an empty one otherwise.
